@@ -1,0 +1,179 @@
+
+
+:root {
+  --noche: #0d0716;
+  --morado: #2a1245;
+  --calabaza: #ff7a18;
+  --veneno: #8cff3f;
+  --hueso: #f4ecd8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 40px 16px;
+  font-family: "Nunito", Arial, sans-serif;
+  color: var(--hueso);
+  background:
+    radial-gradient(circle at 88% 55px, #fff3b0 0 45px, rgba(255, 190, 80, 0.35) 47px, transparent 130px),
+    linear-gradient(180deg, var(--noche), var(--morado));
+  background-color: var(--morado);
+  background-repeat: no-repeat;
+}
+
+/* Decoración */
+body::before {
+  content: "🦇 🎃 👻 🎃 🦇";
+  display: block;
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 2rem;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.quienes {
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.card {
+  padding: 28px;
+  text-align: center;
+  background: rgba(15, 8, 25, 0.9);
+  border: 3px solid var(--calabaza);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 122, 24, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px rgba(140, 255, 63, 0.6);
+}
+
+/* Animación de entrada */
+.reveal {
+  animation: aparecer 0.9s ease both;
+}
+
+h2 {
+  margin-bottom: 18px;
+  font-family: "Creepster", cursive;
+  font-size: 2.6rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: var(--calabaza);
+  text-shadow: 0 0 10px #ff4500, 3px 3px 0 #000;
+}
+
+h3 {
+  margin: 18px 0 10px;
+  color: var(--veneno);
+}
+
+p {
+  margin-bottom: 10px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+strong {
+  color: var(--calabaza);
+}
+
+img {
+  display: block;
+  margin: 0 auto 16px;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 4px solid var(--veneno);
+  border-radius: 50%;
+  box-shadow: 0 0 18px var(--veneno);
+}
+
+/* Formulario */
+#formulario-mensaje {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 28px;
+  background: rgba(15, 8, 25, 0.9);
+  border: 3px dashed var(--veneno);
+  border-radius: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Creepster", cursive;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  color: var(--calabaza);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  color: var(--hueso);
+  background: var(--morado);
+  border: 2px solid var(--calabaza);
+  border-radius: 10px;
+}
+
+.form-control::placeholder {
+  color: #bfaed6;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--veneno);
+  box-shadow: 0 0 12px var(--veneno);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  font: inherit;
+  font-weight: 700;
+  color: #14081f;
+  background: var(--calabaza);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--veneno);
+  transform: scale(1.03);
+}
+
+/* Animaciones */
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Celulares */
+@media (max-width: 500px) {
+  h2 { font-size: 2rem; }
+  .card, #formulario-mensaje { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
